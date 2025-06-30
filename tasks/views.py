@@ -8,3 +8,5 @@ def contact(request):
     return HttpResponse("this is contact page")
 def show_task(request):
     return HttpResponse("this is our show_task page")
+def manager_dashboard(request):
+    return render(request,"dashboard.html")
