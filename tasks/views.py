@@ -9,6 +9,6 @@ def contact(request):
 def show_task(request):
     return HttpResponse("this is our show_task page")
 def manager_dashboard(request):
-    return render(request,"dashboard.html")
+    return render(request,"dashboard/dashboard.html")
 def user_dashboard(request):
-    return render(request,"user_dashboard.html")
+    return render(request,"dashboard/user_dashboard.html")
