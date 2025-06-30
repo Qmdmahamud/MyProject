@@ -10,3 +10,5 @@ def show_task(request):
     return HttpResponse("this is our show_task page")
 def manager_dashboard(request):
     return render(request,"dashboard.html")
+def user_dashboard(request):
+    return render(request,"user_dashboard.html")
