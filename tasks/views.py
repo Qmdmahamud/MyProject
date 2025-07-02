@@ -9,6 +9,11 @@ def contact(request):
 def show_task(request):
     return HttpResponse("this is our show_task page")
 def manager_dashboard(request):
-    return render(request,"dashboard/dashboard.html")
+    return render(request,"dashboard/managerdashboard.html")
 def user_dashboard(request):
     return render(request,"dashboard/user_dashboard.html")
+def test(request):
+    context ={
+        "names":["mahamud","ahmed","john"]
+    }
+    return render(request,"test.html",context)

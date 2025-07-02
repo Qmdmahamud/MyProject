@@ -1,11 +1,29 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link rel="stylesheet" href=" {% static 'css/style.css' %}">
 </head>
 <body>
-    <p>Mahamud Hasan</p>
+    <p class="lal-bg">Mahamud Hasan</p>
+    {% comment %} {{name}} {% endcomment %}
+{% comment %} 
+    {% for name in names  %}
+        {% if not name==='johon' %}
+            <p>{{name}}</p>
+        {% endif %}
+    {% endfor %} {% endcomment %}
+
+    {{ name }}
+
+{% for item in names %}
+    {% if item != 'johon' %}
+        <p>{{ item }}</p>
+    {% endif %}
+{% endfor %}
+
 </body>
 </html>
