@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div>
+       <ol>
+        {% for task in tasks %}
+        <li>
+            <p>{{task.name}}</p>
+            <p>{{task.num_task}}</p>
+            {% comment %} {% for emp in task.assigned_to.all %} {% endcomment %}
+            {% comment %} <p>{{emp.name}}</p> {% endcomment %}
+            {% comment %} {% endfor %} {% endcomment %}
+        </li>
+        {% endfor %}
+    </ol>
+    </div>
+    {% comment %} <div>
+        {{task3}}
+    </div>
+    <div>
+        {{first_task}}
+    </div> {% endcomment %} 
+    {% comment %} <div>
+        {{tasks}}
+    </div> {% endcomment %}
+    <p>
+        {{task_count.num_task}}
+    </p>
+    
+</body>
+</html>

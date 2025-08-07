@@ -1,1 +1,6 @@
-node_modules
+node_modules/
+task_env/
+__pycache__/
+db.sqlite3
+node_modules/
+.env
