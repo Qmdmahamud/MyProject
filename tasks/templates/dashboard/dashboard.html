@@ -1,4 +1,7 @@
-{% load static %}
+{% extends "base.html" %}
+{% block content %}
+
+{% comment %} {% load static %}
 
 <!DOCTYPE html>
 <html lang="en">
@@ -8,13 +11,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}{% endblock title %}</title>
     {% comment %} <script src="https://cdn.tailwindcss.com"></script> {% endcomment %}
-     <link rel="stylesheet" href="{% static 'css/output.css' %}">
+     {% comment %} <link rel="stylesheet" href="{% static 'css/output.css' %}">
 </head>
 
 <body class="bg-gray-50 p-6">
     <div class="max-w-[1400px] mx-auto">
          {% comment %} header  {% endcomment %}
-        <header class="flex justify-between items-center mb-8">
+        {% comment %} <header class="flex justify-between items-center mb-8">
             <h1 class="text-2xl font-semibold">Dashboard</h1>
             <div class="flex items-center gap-4">
                 <button class="p-2 rounded-full hover:bg-gray-300 relative">
@@ -26,8 +29,8 @@
                 </button>
                 <button class="w-10 h-10 rounded-full bg-blue-500 text-white font-semibold">B</button>
             </div>
-        </header>
-        <main>
+        </header> 
+        <main> {% endcomment %}
             <div class=" grid grid-cols-4 gap-6  mb-8">
                 {% comment %} Start Grid   {% endcomment %}
                 <a href="{% url "manager-dashboard" %}?type=total">
@@ -131,12 +134,13 @@
              {% endblock tasks %}
          
 
-        </main>
+        {% comment %} </main>
 
     </div>
-        {% include "footer.html" %}
+        {% include "footer.html" %} {% endcomment %}
 
-
+{% comment %} 
 </body>
 
-</html>
+</html> {% endcomment %}
+{% endblock content %}

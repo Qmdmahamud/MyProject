@@ -28,6 +28,7 @@ SECRET_KEY = config('SECRET_KEY')
 DEBUG = True
 
 ALLOWED_HOSTS = []
+AUTH_USER_MODEL='users.CustomUser'
 
 
 # Application definition
@@ -128,7 +129,7 @@ AUTH_PASSWORD_VALIDATORS = [
 
 LANGUAGE_CODE = 'en-us'
 
-TIME_ZONE = 'UTC'
+TIME_ZONE = 'Asia/Dhaka'
 
 USE_I18N = True
 
@@ -138,11 +139,14 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
 
 STATICFILES_DIRS =[
     BASE_DIR /'static'
 ]
+
+MEDIA_URL= '/media/'
+MEDIA_ROOT=BASE_DIR / 'media'
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
@@ -153,8 +157,13 @@ EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
 EMAIL_HOST = config('EMAIL_HOST')
 EMAIL_USE_TLS = config('EMAIL_USE_TLS', cast=bool)
 EMAIL_PORT = config('EMAIL_PORT')
-EMAIL_HOST_USER = config('EMAIL_HOST_USER ')
-EMAIL_HOST_PASSWORD = config('EMAIL_HOST_PASSWORD ')
+EMAIL_HOST_USER = config('EMAIL_HOST_USER')
+EMAIL_HOST_PASSWORD = config('EMAIL_HOST_PASSWORD')
 
-' liao sfis nctp eycn '
-' mdmahamudhasannoman@gmail.com '
+FRONTEND_URL='http://127.0.0.1:8000'
+LOGIN_URL='/users/sign-in/'
+LOGIN_REDIRECT_URL='/users/admin/dashboard/'
+LOGOUT_REDIRECT_URL='/'
+
+# ' liao sfis nctp eycn '
+# ' mdmahamudhasannoman@gmail.com '

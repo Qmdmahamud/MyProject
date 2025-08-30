@@ -1,8 +1,10 @@
 from django.db import models
-from django.db.models.signals import post_save,m2m_changed,pre_save,post_delete
-from django.dispatch import receiver
-from django.core.mail import send_mail
+from django.conf import settings
+from django.contrib.auth.models import User
 
+# from django.db.models.signals import post_save,m2m_changed,pre_save,post_delete
+# from django.dispatch import receiver
+# from django.core.mail import send_mail
 
 # class Task(models.Model):
 #     title= models.CharField(max_length=250)
@@ -34,9 +36,12 @@ class Task(models.Model):
         "Project",
         on_delete=models.CASCADE,
         # on_delete=models.DO_NOTHING,
-        default=1
+        # default=1
+        null=True,
+        blank=True
     )
-    assigned_to =models.ManyToManyField(Employees,related_name='tasks')
+    # assigned_to =models.ManyToManyField(Employees,related_name='tasks')
+    assigned_to =models.ManyToManyField(settings.AUTH_USER_MODEL,related_name='tasks')
     title=models.CharField(max_length=250)
     description=models.TextField()
     due_date =models.DateField()
@@ -60,6 +65,7 @@ class TaskDetail(models.Model):
     task=models.OneToOneField(Task,on_delete=models.DO_NOTHING,
       related_name='details'
     )
+    asset=models.ImageField(upload_to='tasks_asset',blank=True,null=True)
     assigned_to=models.CharField(max_length=100)
     priority =models.CharField(max_length=6,choices=PRIORITY_OPTIONS,default='L')
     notes=models.TextField(blank=True,null=True)
@@ -67,33 +73,33 @@ class TaskDetail(models.Model):
         return f"Details form Task {self.task.title}"
 
 #signals
-@receiver(m2m_changed, sender=Task.assigned_to.through)
-def notify_employees_on_task_creation(sender,instance,action,**kwargs):
-    if action =='post_add':
+# @receiver(m2m_changed, sender=Task.assigned_to.through)
+# def notify_employees_on_task_creation(sender,instance,action,**kwargs):
+#     if action =='post_add':
 
-        print(instance,instance.assigned_to.all())
-        # if created:
-        assigned_emails=[emp.email for emp in instance.assigned_to.all()]
-        # print('sender',sender)
-        # print('instance',instance)
-        # print(kwargs)
-        # instance.is_completed=True
-        # instance.save()
-        send_mail(
+#         print(instance,instance.assigned_to.all())
+#         # if created:
+#         assigned_emails=[emp.email for emp in instance.assigned_to.all()]
+#         # print('sender',sender)
+#         # print('instance',instance)
+#         # print(kwargs)
+#         # instance.is_completed=True
+#         # instance.save()
+#         send_mail(
 
 
-            "New Task assigned",
-            f"You have been assigned to the task:{instance.title}",
-            "mdmahamudhasannoman@gmail.com",
-            assigned_emails,
-            fail_silently=False,
-        )
+#             "New Task assigned",
+#             f"You have been assigned to the task:{instance.title}",
+#             "mdmahamudhasannoman@gmail.com",
+#             assigned_emails,
+#             fail_silently=False,
+#         )
 
-@receiver(post_delete,sender=Task)
-def delete_associate_details(sender,instance,**kwargs):
-    if instance.details:
-        print(isinstance)
-        instance.details.delete()
-        print("Deleted successfully")
+# @receiver(post_delete,sender=Task)
+# def delete_associate_details(sender,instance,**kwargs):
+#     if instance.details:
+#         print(isinstance)
+#         instance.details.delete()
+#         print("Deleted successfully")
 
 

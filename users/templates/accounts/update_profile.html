@@ -1,0 +1,46 @@
+
+{% extends "base.html" %}
+{% block content %}
+
+
+{% comment %} {% load static %} {% endcomment %}
+{% comment %} <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'css/output.css' %}">
+</head>
+<body>
+    <h1>Mahmud Hasan Noman</h1> {% endcomment %}
+
+    <div class='w-1/2 mx-auto py-9'>
+    
+        {% if messages %}
+           {% for message in messages %}
+           <div class="px-2 py-1 {% if message.tags == 'success' %} bg-green-500{% endif %} ">{{message}} </div>
+           {% endfor %}
+        {% endif %}
+
+        {% comment %} {% if form.non_field_errors %}
+            {% for error in form.non_field_errors %}
+                {{error}}
+            {% endfor %}
+        {% endif %} {% endcomment %}
+ 
+      
+    <form action="" method="POST" enctype='multipart/form-data'>
+        {% csrf_token %}
+        {{form}}
+        {% comment %} <input type="text" placeholder="Enter your username" name='username'>
+        <input type="password" placeholder="Enter your password" name='password'> {% endcomment %}
+       
+        <button class='bg-blue-500 mt-2 rounded text-white' type="submit">Sign-In</button>
+    </form>
+    <p><a href="{% url "password_reset" %}">Update Profile</a> </p>
+ 
+    </div>
+{% endblock content %}
+{% comment %} </body>
+</html>  {% endcomment %}
