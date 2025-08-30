@@ -11,8 +11,10 @@ from django.views.generic import TemplateView,ListView,DeleteView,DetailView,Upd
 from django.views.generic.base import ContextMixin
 # from .forms import crea
 from django.contrib import messages
-from django.contrib.auth.mixins import LoginRequiredMixin
+from django.contrib.auth.mixins import LoginRequiredMixin,UserPassesTestMixin
 from django.contrib.auth.decorators import user_passes_test,login_required,permission_required
+from django.urls import reverse_lazy
+from django.views.generic.base import RedirectView
 
 
 #veriablr
@@ -266,6 +268,19 @@ def delete_task(request,id):
     else:
         messages.success(request,'task deleted Error')
         return redirect('manager-dashboard')
+    
+class TaskDeleteView(LoginRequiredMixin,UserPassesTestMixin,DeleteView):
+    model=Task
+    template_name='tasks/task_confirm_delete.html'
+    success_url=reverse_lazy('manager-dashboard')
+
+    def delete(self,request,*args, **kwargs):
+        messages.success(request,"Task delete successfully")
+        return super().delete(request,*args,**kwargs)
+    def test_func(self):
+        # return super().test_func()
+        task=self.get_object()
+        return self.request.user.is_staff or task.assigned_to==self.request.user
 @login_required
 @permission_required("tasks.view_task",login_url='no-permission')
 def view_task(request):
@@ -286,6 +301,13 @@ def view_task(request):
     task_count=Project.objects.annotate(num_task=Count('task')).order_by('num_task')
     return render(request,"show_task.html",{"tasks":task_count})
 
+class ProjectTaskView(LoginRequiredMixin,PermissionRequiredMixin,ListView):
+    model=Project
+    template_name="show_task.html"
+    context_object_name="tasks"
+    permission_required="tasks.view_task"
+    def get_queryset(self):
+        return Project.objects.annotate(num_task=Count('task')).order_by('num_task')
 view_decorators=[login_required,permission_required("projects.view_project",login_url='no-permission')]
 @method_decorator(view_decorators,name='dispatch')
 class ViewTask(ListView):
@@ -339,3 +361,18 @@ def dashboard(request):
         return redirect('admin-dashboard')
 
     return redirect('no-permission')
+
+
+class DashboardView(LoginRequiredMixin, RedirectView):
+    permanent = False
+    login_url = 'sign-in'
+
+    def get_redirect_url(self, *args, **kwargs):
+        user = self.request.user
+        if is_manager(user):
+            return '/manager-dashboard/'   
+            # return '/user-dashboard/'      
+        elif is_admin(user):
+            return '/admin-dashboard/'  
+        else:
+            return '/no-permission/'

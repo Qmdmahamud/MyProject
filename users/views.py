@@ -17,6 +17,7 @@ from django.contrib.auth import get_user_model
 # from users.models import UserProfile 
 from django.views.decorators.csrf import csrf_protect
 from django.contrib.auth.views import LogoutView
+from django.contrib.auth.mixins import UserPassesTestMixin
 
 
 User=get_user_model()
@@ -25,7 +26,15 @@ User=get_user_model()
 # Create your views here.
 def is_admin(user):
     return user.groups.filter(name="admin").exists()
+# class AdminDashboardView(UserPassesTestMixin,ListView):
+#     model=User
+#     template_name="admin/dashboard.html"
+#     context_object_name="users"
+#     login_url='no-permission'
 
+#     def test_func(request,self):
+#         return self.request.user.groups.filter(name="admin").exists()
+# is_admin=AdminDashboardView
 def sign_up(request):
     # if request.method=='GET':
     form=CustomRegistrationForm()
@@ -85,6 +94,14 @@ def sign_out(request):
 
 # @method_decorator(csrf_protect)
 # @method_decorator(never_cache)
+# class SignOut(LogoutView):
+#     next_page='sign-in'
+    
+#     def dispatch(self, request, *args, **kwargs):
+#         if request.method!='POST':
+#             return redirect('sign-in')
+#         return super().dispatch(request, *args, **kwargs)
+
 class SignOut(LogoutView):
     next_page='sign-in'
     
@@ -92,7 +109,6 @@ class SignOut(LogoutView):
         if request.method!='POST':
             return redirect('sign-in')
         return super().dispatch(request, *args, **kwargs)
-
 
 
 
@@ -210,6 +226,15 @@ def group_list(request):
     groups=Group.objects.prefetch_related("permissions").all()
     return render(request,'admin/group_list.html',{'groups':groups})
 
+# class GroupList(ListView):
+#     model=Group
+#     template_name='admin/group_list.html'
+#     context_object_name='groups'
+
+#     def get_queryset(self):
+#         # Prefetch
+#         return Group.objects.prefetch_related("permissions").all()
+    
 class GroupList(ListView):
     model=Group
     template_name='admin/group_list.html'
